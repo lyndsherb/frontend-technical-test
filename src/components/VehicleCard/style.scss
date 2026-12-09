@@ -1,54 +1,54 @@
 @import "../../variables.scss";
 
 .VehicleCard {
-    display: flex;
+  display: flex;
 
-    @media screen and (min-width: $mq-tablet) {
-        flex-direction: column;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    flex-direction: column;
+  }
 }
 
 .VehicleCard__content {
-    border: 1px solid $color-border;
-    border-top: 0;
-    color: $color-body;
-    display: inline-flex;
-    flex: 0 1 100%;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.25rem 1rem;
+  border: 1px solid $color-border;
+  border-top: 0;
+  color: $color-body;
+  display: inline-flex;
+  flex: 0 1 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 1rem;
 
-    @media screen and (min-width: $mq-tablet) {
-        align-items: center;
-        border-right: 0;
-        text-align: center;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    align-items: center;
+    border-right: 0;
+    text-align: center;
+  }
 }
 
 .VehicleCard__title {
-    color: $color-title;
-    // I don't have the fonts installed locally; this might cause differences
-    // between the designs and implementation if viewed with the font.
-    font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
+  color: $color-title;
+  // I don't have the fonts installed locally; this might cause differences
+  // between the designs and implementation if viewed with the font.
+  font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
+  letter-spacing: .1rem;
+  text-transform: uppercase;
 
-    @media screen and (min-width: $mq-tablet) {
-        border-bottom: 1px solid currentColor;
-        border-top: 1px solid currentColor;
-        display: inline-block;
-        line-height: 1.5;
-        margin-bottom: 1rem;
-        width: auto;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    border-bottom: 1px solid currentColor;
+    border-top: 1px solid currentColor;
+    display: inline-block;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    width: auto;
+  }
 }
 
 .VehicleCard__price {
-    font-size: 0.875rem;
-    letter-spacing: 0.1rem;
-    margin: 0.5rem 0;
+  font-size: .875rem;
+  letter-spacing: .1rem;
+  margin: .5rem 0;
 }
 
 .VehicleCard__description {
-    margin: 0;
+  margin: 0;
 }

@@ -1,16 +1,16 @@
 @import "../../variables.scss";
 
 .VehicleList {
-    display: grid;
-    gap: 0;
-    grid-template-columns: 1fr;
-    width: 100%;
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr;
+  width: 100%;
 
-    @media screen and (min-width: $mq-tablet) {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  @media screen and (min-width: $mq-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    @media screen and (min-width: $mq-desktop) {
-        grid-template-columns: repeat(4, 1fr);
-    }
+  @media screen and (min-width: $mq-desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
