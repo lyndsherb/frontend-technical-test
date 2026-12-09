@@ -12,7 +12,9 @@ export async function request(apiUrl) {
       throw new Error('Problem loading data');
     }
 
-    return data.json();
+    const json = await data.json();
+
+    return json;
   } catch (error) {
     // show the error in the console if it crops up
     // eslint-disable-next-line no-console

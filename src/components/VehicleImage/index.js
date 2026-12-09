@@ -2,7 +2,7 @@ import React from 'react';
 import './style.scss';
 
 /**
- * CardImage component
+ * VehicleImage component
  *
  * Handles responsive images.
  *
