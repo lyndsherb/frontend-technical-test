@@ -1,5 +1,6 @@
 import React from "react";
-import { CardImage } from "./VehicleList/image";
+import { CardImage } from "../VehicleImage";
+import "./style.scss";
 
 /**
  *

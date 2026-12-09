@@ -1,0 +1,53 @@
+@import "../../variables.scss";
+
+.VehicleList__vehicle {
+    display: flex;
+    cursor: pointer;
+
+    @media screen and (min-width: $mq-tablet) {
+        flex-direction: column;
+    }
+}
+
+.vehicle__content {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 1 100%;
+    border: 1px solid $color-border;
+    border-top: 0;
+    padding: 1.25rem 1rem;
+    color: $color-body;
+
+    @media screen and (min-width: $mq-tablet) {
+        text-align: center;
+        align-items: center;
+        border-right: 0;
+    }
+}
+
+.vehicle__title {
+    font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    color: $color-title;
+
+    @media screen and (min-width: $mq-tablet) {
+        border-top: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        line-height: 1.5;
+        display: inline-block;
+        width: auto;
+        margin-bottom: 1rem;
+    }
+}
+
+.vehicle__price {
+    letter-spacing: 0.1rem;
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
+}
+
+.vehicle__description {
+    margin: 0;
+}

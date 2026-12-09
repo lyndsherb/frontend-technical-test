@@ -1,13 +1,4 @@
-// Viewports
-
-$mq-tablet: 900px;
-$mq-desktop: 1200px;
-
-// Colours
-
-$color-border: #eef1f1;
-$color-title: #0c121c;
-$color-body: #4a4f54;
+@import "../../variables.scss";
 
 .VehicleList {
     width: 100%;
@@ -23,83 +14,4 @@ $color-body: #4a4f54;
     @media screen and (min-width: $mq-desktop) {
         grid-template-columns: repeat(4, 1fr);
     }
-}
-
-.VehicleList__vehicle {
-    display: flex;
-    cursor: pointer;
-
-    @media screen and (min-width: $mq-tablet) {
-        flex-direction: column;
-    }
-}
-
-.vehicle__image {
-    width: 9.375rem;
-    height: max(100%, 9.375rem);
-    flex: 0 0 auto;
-
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-
-        &:hover,
-        &:focus {
-            filter: brightness(0.75);
-        }
-
-        @media screen and (prefers-reduced-motion: no-preference) {
-            transition: filter 0.2s ease-in-out;
-        }
-    }
-
-    @media screen and (min-width: $mq-tablet) {
-        aspect-ratio: 4/3;
-        width: 100%;
-        height: 15.625rem;
-    }
-}
-
-.vehicle__content {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 0 1 100%;
-    border: 1px solid $color-border;
-    border-top: 0;
-    padding: 1.25rem 1rem;
-    color: $color-body;
-
-    @media screen and (min-width: $mq-tablet) {
-        text-align: center;
-        align-items: center;
-        border-right: 0;
-    }
-}
-
-.vehicle__title {
-    font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    color: $color-title;
-
-    @media screen and (min-width: $mq-tablet) {
-        border-top: 1px solid currentColor;
-        border-bottom: 1px solid currentColor;
-        line-height: 1.5;
-        display: inline-block;
-        width: auto;
-        margin-bottom: 1rem;
-    }
-}
-
-.vehicle__price {
-    letter-spacing: 0.1rem;
-    font-size: 0.875rem;
-    margin: 0.5rem 0;
-}
-
-.vehicle__description {
-    margin: 0;
 }
