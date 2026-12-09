@@ -8,13 +8,17 @@ import { request } from "./helpers";
  */
 
 export default async function getData() {
-    return request("/api/vehicles.json").then((vehicles) =>
-        vehicles.map(({ apiUrl, ...vehicle }) => {
-            const detail = request(apiUrl);
+    return request("/api/vehicles.json");
+    // .then((vehicles) => {
+    //     const list = [];
+    //     vehicles.forEach(async (vehicle) => {
+    //         request(vehicle.apiUrl).then((detail) => {
+    //             if (detail && detail.price) {
+    //                 list.push({ ...vehicle, ...detail });
+    //             }
+    //         });
+    //     });
 
-            if (!detail) return null;
-
-            return { ...vehicle, ...detail };
-        }),
-    );
+    //     return list;
+    // });
 }

@@ -1,3 +1,41 @@
+// Viewports
+
+$mq-tablet: 900px;
+$mq-desktop: 1200px;
+
 .VehicleList {
-  width: 100%;
+    width: 100%;
+}
+
+.vehicles {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto(1fr);
+    gap: 0;
+
+    @media screen and (min-width: $mq-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media screen and (min-width: $mq-desktop) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.vehicles__item {
+    display: flex;
+
+    @media screen and (min-width: $mq-tablet) {
+        flex-direction: column;
+    }
+}
+
+.item__image {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+
+    @media screen and (min-width: $mq-tablet) {
+        width: 100%;
+    }
 }
