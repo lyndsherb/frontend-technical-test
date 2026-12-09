@@ -12,6 +12,8 @@
 
         &:hover,
         &:focus {
+            // Noted what looks like a hover effect on the tablet designs,
+            // so this is added to mimic that
             filter: brightness(0.75);
         }
 

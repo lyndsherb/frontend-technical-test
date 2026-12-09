@@ -38,6 +38,7 @@ describe("<VehicleList /> Tests", () => {
         expect(queryByTestId("empty")).toBeNull();
     });
 
+    // test added to check for empty state if nothing is returned from API
     it("Should show empty state if loading is finished, there are no errors and no data", () => {
         useData.mockReturnValue([false, false, []]);
         const { queryByTestId } = render(<VehicleList />);

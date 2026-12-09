@@ -59,10 +59,11 @@ describe("getData Tests", () => {
     });
 
     it("Should ignore vehicles without valid price during traversing", () => {
+        // test updated to include IDs more inline with the provided API data
         request.mockResolvedValueOnce([
-            { apiUrl: "/api/ftype.json" },
-            { apiUrl: "/api/xe.json" },
-            { apiUrl: "/api/xj.json" },
+            { id: "ftype", apiUrl: "/api/ftype.json" },
+            { id: "xe", apiUrl: "/api/xe.json" },
+            { id: "xj", apiUrl: "/api/xj.json" },
         ]);
         request.mockResolvedValueOnce({ id: "ftype", price: "" });
         request.mockResolvedValueOnce({ id: "xe" });

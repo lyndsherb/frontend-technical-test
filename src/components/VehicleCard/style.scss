@@ -27,6 +27,8 @@
 }
 
 .vehicle__title {
+    // I don't have the fonts installed locally; this might cause differences
+    // between the designs and implementation if viewed with the font.
     font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
     text-transform: uppercase;
     letter-spacing: 0.1rem;

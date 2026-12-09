@@ -12,6 +12,9 @@ import "./style.scss";
  */
 export const CardImage = ({ media }) => {
     if (!media || media.length === 0) return null;
+
+    // Assumes the order of images. Not ideal for a production scenario;
+    // preferably they'd be labelled appropriately.
     const [{ url: medium }, { url: small }] = media;
 
     return (

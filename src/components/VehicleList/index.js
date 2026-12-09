@@ -4,7 +4,6 @@ import { VehicleCard } from "../VehicleCard";
 import "./style.scss";
 
 export default function VehicleList() {
-    // eslint-disable-next-line no-unused-vars
     const [loading, error, vehicles] = useData();
 
     if (loading) {

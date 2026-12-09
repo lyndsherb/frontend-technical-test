@@ -15,14 +15,19 @@ export default async function getData() {
         vehicles.map((vehicle) => request(vehicle.apiUrl)),
     );
 
-    return vehicles
-        .map((vehicle, i) => {
-            // @TODO: use ID instead of index. Will need to fix the tests to reflect this.
-            if (!details[i] || !details[i].price) {
+    return details
+        .map((detail) => {
+            if (!detail || !detail.price) {
                 return null;
             }
 
-            return { ...vehicle, ...details[i] };
+            const vehicle = vehicles.find((veh) => veh.id === detail.id);
+
+            if (!vehicle) {
+                return null;
+            }
+
+            return { ...vehicle, ...detail };
         })
         .filter(Boolean);
 }
