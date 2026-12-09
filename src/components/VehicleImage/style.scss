@@ -1,30 +1,30 @@
 @import "../../variables.scss";
 
 .vehicle__image {
-    width: 9.375rem;
-    height: max(100%, 9.375rem);
-    flex: 0 0 auto;
+  flex: 0 0 auto;
+  height: max(100%, 9.375rem);
+  width: 9.375rem;
 
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+  img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
 
-        &:hover,
-        &:focus {
-            // Noted what looks like a hover effect on the tablet designs,
-            // so this is added to mimic that
-            filter: brightness(0.75);
-        }
-
-        @media screen and (prefers-reduced-motion: no-preference) {
-            transition: filter 0.2s ease-in-out;
-        }
+    &:hover,
+    &:focus {
+      // Noted what looks like a hover effect on the tablet designs,
+      // so this is added to mimic that
+      filter: brightness(.75);
     }
 
-    @media screen and (min-width: $mq-tablet) {
-        aspect-ratio: 4/3;
-        width: 100%;
-        height: 15.625rem;
+    @media screen and (prefers-reduced-motion: no-preference) {
+      transition: filter .2s ease-in-out;
     }
+  }
+
+  @media screen and (min-width: $mq-tablet) {
+    aspect-ratio: 4/3;
+    height: 15.625rem;
+    width: 100%;
+  }
 }

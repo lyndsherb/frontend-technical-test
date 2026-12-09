@@ -1,55 +1,55 @@
 @import "../../variables.scss";
 
 .VehicleList__vehicle {
-    display: flex;
-    cursor: pointer;
+  cursor: pointer;
+  display: flex;
 
-    @media screen and (min-width: $mq-tablet) {
-        flex-direction: column;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    flex-direction: column;
+  }
 }
 
 .vehicle__content {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 0 1 100%;
-    border: 1px solid $color-border;
-    border-top: 0;
-    padding: 1.25rem 1rem;
-    color: $color-body;
+  border: 1px solid $color-border;
+  border-top: 0;
+  color: $color-body;
+  display: inline-flex;
+  flex: 0 1 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 1rem;
 
-    @media screen and (min-width: $mq-tablet) {
-        text-align: center;
-        align-items: center;
-        border-right: 0;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    align-items: center;
+    border-right: 0;
+    text-align: center;
+  }
 }
 
 .vehicle__title {
-    // I don't have the fonts installed locally; this might cause differences
-    // between the designs and implementation if viewed with the font.
-    font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-    color: $color-title;
+  color: $color-title;
+  // I don't have the fonts installed locally; this might cause differences
+  // between the designs and implementation if viewed with the font.
+  font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
+  letter-spacing: .1rem;
+  text-transform: uppercase;
 
-    @media screen and (min-width: $mq-tablet) {
-        border-top: 1px solid currentColor;
-        border-bottom: 1px solid currentColor;
-        line-height: 1.5;
-        display: inline-block;
-        width: auto;
-        margin-bottom: 1rem;
-    }
+  @media screen and (min-width: $mq-tablet) {
+    border-bottom: 1px solid currentColor;
+    border-top: 1px solid currentColor;
+    display: inline-block;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    width: auto;
+  }
 }
 
 .vehicle__price {
-    letter-spacing: 0.1rem;
-    font-size: 0.875rem;
-    margin: 0.5rem 0;
+  font-size: .875rem;
+  letter-spacing: .1rem;
+  margin: .5rem 0;
 }
 
 .vehicle__description {
-    margin: 0;
+  margin: 0;
 }
