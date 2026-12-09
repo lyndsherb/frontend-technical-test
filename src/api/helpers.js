@@ -5,18 +5,18 @@
  * @return {Promise<Object>}
  */
 export async function request(apiUrl) {
-  return fetch(apiUrl)
-    .then((data) => {
-      if (data.status !== 200) {
-        return null;
-      }
+    try {
+        const data = await fetch(apiUrl);
 
-      return data.json();
-    })
-    .catch((error) => {
-      // show the error in the console if it crops up
-      // eslint-disable-next-line no-console
-      console.error(error);
-      return null;
-    });
+        if (!data.ok) {
+            throw new Error("Problem loading data");
+        }
+
+        return data.json();
+    } catch (error) {
+        // show the error in the console if it crops up
+        // eslint-disable-next-line no-console
+        console.error(error);
+        return null;
+    }
 }
