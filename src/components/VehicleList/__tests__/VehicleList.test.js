@@ -1,35 +1,50 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import VehicleList from '..';
-import useData from '../useData';
+import React from "react";
+import { render } from "@testing-library/react";
+import VehicleList from "..";
+import useData from "../useData";
 
-jest.mock('../useData');
+jest.mock("../useData");
 
-describe('<VehicleList /> Tests', () => {
-  it('Should show loading state if it not falsy', () => {
-    useData.mockReturnValue([true, 'An error occurred', 'results']);
-    const { queryByTestId } = render(<VehicleList />);
+const testData = [{ id: "xj" }, { id: "xe" }];
 
-    expect(queryByTestId('loading')).not.toBeNull();
-    expect(queryByTestId('error')).toBeNull();
-    expect(queryByTestId('results')).toBeNull();
-  });
+describe("<VehicleList /> Tests", () => {
+    it("Should show loading state if it not falsy", () => {
+        useData.mockReturnValue([true, "An error occurred", testData]);
+        const { queryByTestId } = render(<VehicleList />);
 
-  it('Should show error if it is not falsy and loading is finished', () => {
-    useData.mockReturnValue([false, 'An error occurred', 'results']);
-    const { queryByTestId } = render(<VehicleList />);
+        expect(queryByTestId("loading")).not.toBeNull();
+        expect(queryByTestId("error")).toBeNull();
+        expect(queryByTestId("results")).toBeNull();
+        expect(queryByTestId("empty")).toBeNull();
+    });
 
-    expect(queryByTestId('loading')).toBeNull();
-    expect(queryByTestId('error')).not.toBeNull();
-    expect(queryByTestId('results')).toBeNull();
-  });
+    it("Should show error if it is not falsy and loading is finished", () => {
+        useData.mockReturnValue([false, "An error occurred", testData]);
+        const { queryByTestId } = render(<VehicleList />);
 
-  it('Should show results if loading successfully finished', () => {
-    useData.mockReturnValue([false, false, 'results']);
-    const { queryByTestId } = render(<VehicleList />);
+        expect(queryByTestId("loading")).toBeNull();
+        expect(queryByTestId("error")).not.toBeNull();
+        expect(queryByTestId("results")).toBeNull();
+        expect(queryByTestId("empty")).toBeNull();
+    });
 
-    expect(queryByTestId('loading')).toBeNull();
-    expect(queryByTestId('error')).toBeNull();
-    expect(queryByTestId('results')).not.toBeNull();
-  });
+    it("Should show results if loading successfully finished", () => {
+        useData.mockReturnValue([false, false, testData]);
+        const { queryByTestId } = render(<VehicleList />);
+
+        expect(queryByTestId("loading")).toBeNull();
+        expect(queryByTestId("error")).toBeNull();
+        expect(queryByTestId("results")).not.toBeNull();
+        expect(queryByTestId("empty")).toBeNull();
+    });
+
+    it("Should show empty state if loading is finished, there are no errors and no data", () => {
+        useData.mockReturnValue([false, false, []]);
+        const { queryByTestId } = render(<VehicleList />);
+
+        expect(queryByTestId("loading")).toBeNull();
+        expect(queryByTestId("error")).toBeNull();
+        expect(queryByTestId("results")).toBeNull();
+        expect(queryByTestId("empty")).not.toBeNull();
+    });
 });
