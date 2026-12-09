@@ -1,7 +1,7 @@
 import React from "react";
 import useData from "./useData";
 import "./style.scss";
-import { CardImage } from "./image";
+import { VehicleCard } from "../VehicleCard";
 
 export default function VehicleList() {
     // eslint-disable-next-line no-unused-vars
@@ -18,12 +18,7 @@ export default function VehicleList() {
     return vehicles.length ? (
         <div className="vehicles" data-testid="results">
             {vehicles.map((vehicle) => (
-                <div className="vehicles__item" key={vehicle.id}>
-                    <CardImage media={vehicle.media} />
-                    <strong className="item__title">{vehicle.id}</strong>
-                    <p className="item__price">From [price]</p>
-                    <p className="item__description">Descriptive text</p>
-                </div>
+                <VehicleCard key={vehicle.id} vehicle={vehicle} />
             ))}
         </div>
     ) : (

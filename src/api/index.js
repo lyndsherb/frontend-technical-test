@@ -8,17 +8,21 @@ import { request } from "./helpers";
  */
 
 export default async function getData() {
-    return request("/api/vehicles.json");
-    // .then((vehicles) => {
-    //     const list = [];
-    //     vehicles.forEach(async (vehicle) => {
-    //         request(vehicle.apiUrl).then((detail) => {
-    //             if (detail && detail.price) {
-    //                 list.push({ ...vehicle, ...detail });
-    //             }
-    //         });
-    //     });
+    const vehicles = await request("/api/vehicles.json");
+    if (!vehicles) return [];
 
-    //     return list;
-    // });
+    const details = await Promise.all(
+        vehicles.map((vehicle) => request(vehicle.apiUrl)),
+    );
+
+    return vehicles
+        .map((vehicle, i) => {
+            // @TODO: use ID instead of index. Will need to fix the tests to reflect this.
+            if (!details[i] || !details[i].price) {
+                return null;
+            }
+
+            return { ...vehicle, ...details[i] };
+        })
+        .filter(Boolean);
 }

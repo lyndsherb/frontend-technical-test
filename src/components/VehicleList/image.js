@@ -10,12 +10,13 @@ import React from "react";
  * @returns <React.Element>
  */
 export const CardImage = ({ media }) => {
+    if (!media || media.length === 0) return null;
     const [{ url: medium }, { url: small }] = media;
 
     return (
-        <picture>
-            <source media="(width >= 1024px)" srcSet={medium} />
-            <img className="item__image" src={small} width="300" height="300" />
+        <picture className="item__image">
+            <source media="(width >= 900px)" srcSet={medium} />
+            <img src={small} width="300" height="300" />
         </picture>
     );
 };

@@ -3,6 +3,12 @@
 $mq-tablet: 900px;
 $mq-desktop: 1200px;
 
+// Colours
+
+$color-border: #eef1f1;
+$color-title: #0c121c;
+$color-body: #4a4f54;
+
 .VehicleList {
     width: 100%;
 }
@@ -31,11 +37,72 @@ $mq-desktop: 1200px;
 }
 
 .item__image {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;
+    width: 150px;
+    height: 150px;
+    flex: 0 0 auto;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 
     @media screen and (min-width: $mq-tablet) {
+        aspect-ratio: 4/3;
         width: 100%;
+        height: 250px;
     }
+}
+
+.item__content {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 1 auto;
+    border-bottom: 1px solid $color-border;
+    color: $color-body;
+    padding: 1.25rem 1rem;
+
+    @media screen and (min-width: $mq-tablet) {
+        text-align: center;
+        align-items: center;
+        border-bottom: 0;
+    }
+
+    + .item__content {
+        @media screen and (min-width: $mq-tablet) {
+            border-left: 1px solid $color-border;
+        }
+    }
+}
+
+.item__title {
+    font-family: "LandRoverWeb-Bold", Arial, Helvetica, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    color: $color-title;
+
+    @media screen and (min-width: $mq-tablet) {
+        border-top: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        line-height: 1.5;
+        display: inline-block;
+        width: auto;
+        margin-bottom: 1rem;
+    }
+}
+
+.item__price {
+    letter-spacing: 0.1rem;
+    font-size: 14px;
+    margin: 0.5rem 0;
+}
+
+.item__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
 }

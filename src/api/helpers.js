@@ -14,8 +14,7 @@ export async function request(apiUrl) {
             return data.json();
         })
         .catch((error) => {
-            console.error("debug", error);
+            console.error(error);
             return null;
-        })
-        .finally((data) => data);
+        });
 }
