@@ -1,6 +1,6 @@
-import React from 'react';
-import { CardImage } from '../VehicleImage';
-import './style.scss';
+import React from "react";
+import { VehicleImage } from "../VehicleImage";
+import "./style.scss";
 
 /**
  *
@@ -8,12 +8,12 @@ import './style.scss';
  * @returns <React.Element>
  */
 export const VehicleCard = ({ vehicle }) => (
-  <div className="VehicleList__vehicle" key={vehicle.id}>
-    <CardImage media={vehicle.media} />
-    <div className="vehicle__content">
-      <strong className="vehicle__title">{vehicle.id}</strong>
-      <p className="vehicle__price">{`From ${vehicle.price}`}</p>
-      <p className="vehicle__description">{vehicle.description}</p>
+    <div className="VehicleCard">
+        <VehicleImage media={vehicle.media} />
+        <div className="VehicleCard__content">
+            <strong className="VehicleCard__title">{vehicle.id}</strong>
+            <p className="VehicleCard__price">{`From ${vehicle.price}`}</p>
+            <p className="VehicleCard__description">{vehicle.description}</p>
+        </div>
     </div>
-  </div>
 );

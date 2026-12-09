@@ -10,7 +10,7 @@ import "./style.scss";
  *
  * @returns <React.Element>
  */
-export const CardImage = ({ media }) => {
+export const VehicleImage = ({ media }) => {
     if (!media || media.length === 0) return null;
 
     // Assumes the order of images. Not ideal for a production scenario;
@@ -19,8 +19,8 @@ export const CardImage = ({ media }) => {
     const { url: small } = media[1] || {};
 
     return (
-        <picture className="vehicle__image">
-            <source media="(width >= 900px)" srcSet={medium} />
+        <picture className="VehicleImage">
+            <source media="(min-width: 900px)" srcSet={medium} />
             {/*
               alt text left intentionally blank as the nearby text is suitably descriptive.
               @see: https://www.w3.org/WAI/tutorials/images/decision-tree/
