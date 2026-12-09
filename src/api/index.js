@@ -6,7 +6,28 @@ import { request } from './helpers';
  *
  * @return {Promise<Array.<vehicleSummaryPayload>>}
  */
-// TODO: All API related logic should be made inside this function.
+
 export default async function getData() {
-  return [];
+  const vehicles = await request('/api/vehicles.json');
+  if (!vehicles) throw new Error('No vehicles found');
+
+  const details = await Promise.all(
+    vehicles.map((vehicle) => request(vehicle.apiUrl)),
+  );
+
+  return details
+    .map((detail) => {
+      if (!detail || !detail.price) {
+        return null;
+      }
+
+      const vehicle = vehicles.find((veh) => veh.id === detail.id);
+
+      if (!vehicle) {
+        return null;
+      }
+
+      return { ...vehicle, ...detail };
+    })
+    .filter(Boolean);
 }

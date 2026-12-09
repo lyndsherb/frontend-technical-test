@@ -1,5 +1,12 @@
-.root {
-  margin: 14px;
-  padding: 12px;
-  z-index: 12;
+body {
+  box-sizing: border-box;
+  font-family: "AvenirNext", Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+  width: auto;
 }
