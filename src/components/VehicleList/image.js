@@ -14,7 +14,7 @@ export const CardImage = ({ media }) => {
     const [{ url: medium }, { url: small }] = media;
 
     return (
-        <picture className="item__image">
+        <picture className="vehicle__image">
             <source media="(width >= 900px)" srcSet={medium} />
             <img src={small} width="300" height="300" />
         </picture>

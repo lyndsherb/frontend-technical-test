@@ -7,12 +7,12 @@ import { CardImage } from "./VehicleList/image";
  * @returns <React.Element>
  */
 export const VehicleCard = ({ vehicle }) => (
-    <div className="vehicles__item" key={vehicle.id}>
+    <div className="VehicleList__vehicle" key={vehicle.id}>
         <CardImage media={vehicle.media} />
-        <div className="item__content">
-            <strong className="item__title">{vehicle.id}</strong>
-            <p className="item__price">{`From ${vehicle.price}`}</p>
-            <p className="item__description">{vehicle.description}</p>
+        <div className="vehicle__content">
+            <strong className="vehicle__title">{vehicle.id}</strong>
+            <p className="vehicle__price">{`From ${vehicle.price}`}</p>
+            <p className="vehicle__description">{vehicle.description}</p>
         </div>
     </div>
 );

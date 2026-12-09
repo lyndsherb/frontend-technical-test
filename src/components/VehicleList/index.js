@@ -16,7 +16,7 @@ export default function VehicleList() {
     }
 
     return vehicles.length ? (
-        <div className="vehicles" data-testid="results">
+        <div className="VehicleList" data-testid="results">
             {vehicles.map((vehicle) => (
                 <VehicleCard key={vehicle.id} vehicle={vehicle} />
             ))}
